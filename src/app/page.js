@@ -22,23 +22,125 @@ export default function Home() {
     setSelectedDistrict(value);
     setPlaces(districts[value] || []);
   }
+      <style dangerouslySetInnerHTML={{__html: `
+        @keyframes slowZoom {
+          0%, 100% {
+            transform: scale(1);
+          }
+          50% {
+            transform: scale(1.1);
+          }
+        }
+        
+        @keyframes fadeInDown {
+          from {
+            opacity: 0;
+            transform: translateY(-30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        @keyframes expandWidth {
+          from {
+            width: 0;
+          }
+          to {
+            width: 6rem;
+          }
+        }
+        
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(0) translateX(0);
+            opacity: 0;
+          }
+          50% {
+            opacity: 1;
+          }
+          100% {
+            transform: translateY(-100vh) translateX(20px);
+            opacity: 0;
+          }
+        }
+        
+        .animate-slowZoom {
+          animation: slowZoom 20s ease-in-out infinite;
+        }
+        
+        .animate-fadeInDown {
+          animation: fadeInDown 1s ease-out forwards;
+        }
+        
+        .animate-fadeInUp {
+          animation: fadeInUp 1s ease-out forwards;
+          opacity: 0;
+        }
+        
+        .animate-expandWidth {
+          animation: expandWidth 1s ease-out forwards;
+          animation-delay: 0.5s;
+        }
+        
+        .animate-float {
+          animation: float 8s ease-in-out infinite;
+        }
+      `}} />
 
   return (
     <div className="text-gray-800">
       {/* HERO SECTION */}
-      <section className="relative h-[70vh] flex flex-col justify-center items-center text-white text-center">
+   
+  <section className="relative h-[70vh] flex flex-col justify-center items-center text-white text-center overflow-hidden">
         <Image
-          src={heroimage.img}alt="Kerala Hero"fill className="object-cover -z-10"/>
-        <h1 className="text-5xl font-bold drop-shadow-lg">Kerala Tourism</h1>
-        <p className="mt-3 text-lg w-3/4">
-          Explore God’s Own Country – Beaches, Hills, Food & Culture
+          src={heroimage.img}
+          alt="Kerala Hero"
+          fill
+          className="object-cover -z-10 animate-slowZoom"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/50 -z-10"></div>
+        
+        {/* Floating particles */}
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-white/30 rounded-full animate-float" style={{animationDelay: '0s'}}></div>
+          <div className="absolute top-1/3 right-1/4 w-3 h-3 bg-white/20 rounded-full animate-float" style={{animationDelay: '1s'}}></div>
+          <div className="absolute bottom-1/3 left-1/3 w-2 h-2 bg-white/25 rounded-full animate-float" style={{animationDelay: '2s'}}></div>
+          <div className="absolute top-1/2 right-1/3 w-2 h-2 bg-white/30 rounded-full animate-float" style={{animationDelay: '1.5s'}}></div>
+        </div>
+
+        <h1 className="text-5xl md:text-6xl font-bold drop-shadow-2xl animate-fadeInDown mb-2">
+          Kerala Tourism
+        </h1>
+        <div className="h-1 w-24 bg-gradient-to-r from-transparent via-white to-transparent animate-expandWidth mb-4"></div>
+        <p className="mt-3 text-lg md:text-xl w-3/4 max-w-2xl drop-shadow-lg animate-fadeInUp" style={{animationDelay: '0.3s'}}>
+          Explore God's Own Country – Beaches, Hills, Food & Culture
         </p>
 
-        <button className=" mt-5  px-8 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-semibold rounded-xl hover:from-emerald-700 hover:to-teal-700 transform hover:scale-105 transition-all shadow-lg hover:shadow-xl">
-          Explore Now
+        <button className="mt-8 px-8 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-semibold rounded-xl hover:from-emerald-700 hover:to-teal-700 transform hover:scale-105 transition-all shadow-lg hover:shadow-xl animate-fadeInUp relative overflow-hidden group" style={{animationDelay: '0.6s'}}>
+          <span className="relative z-10">Explore Now</span>
+          <div className="absolute inset-0 bg-gradient-to-r from-teal-600 to-emerald-600 transform translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
         </button>
-      </section>
 
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 animate-bounce">
+          <svg className="w-6 h-6 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </div>
+      </section>
 
       {/* FEATURES */}
       <section className="py-20 px-6 bg-gradient-to-b from-white to-gray-50 overflow-hidden">
@@ -628,9 +730,7 @@ export default function Home() {
           </button>
         </div>
 
-        <p className="text-center text-sm text-gray-500 mt-6">
-          We'll help you create the perfect Kerala itinerary ✨
-        </p>
+        
       </section>
 
       {/* FINAL CTA */}
